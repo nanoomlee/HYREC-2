@@ -449,8 +449,8 @@ double rec_swift_hyrec_dxHIIdlna(HYREC_DATA *data, double xe, double xHII, doubl
   T0fid_T0 = 2.7255 / (TR/kBoltz/(1.+z));
 
   /* The numbers in the following lines are fiducial parameters for correction function (Do not change) */
-  diff[0] = (cosmo->ocbh2 - 0.14175)*pow(T0fid_T0,3);
-  diff[1] = (cosmo->obh2*(1-cosmo->YHe) - 0.02242*(1-0.246738546372))*pow(T0fid_T0,3);
+  diff[0] = cosmo->ocbh2*pow(T0fid_T0,3) - 0.14175;
+  diff[1] = cosmo->obh2*(1-cosmo->YHe)*pow(T0fid_T0,3) - 0.02242*(1-0.246738546372);
   diff[2] = cosmo->Neff-3.046;
 
   interpolate_rates(Alpha, DAlpha, Beta, &R2p2s, TR, TM/TR, atomic, fsR, meR, error, data->error_message);
